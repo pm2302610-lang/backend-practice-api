@@ -4,6 +4,7 @@
   "description": "",
   "main": "01.js",
   "scripts": {
+    "start": "node server.js",
     "dev": "nodemon server.js"
   },
   "keywords": [],
