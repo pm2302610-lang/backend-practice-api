@@ -149,15 +149,55 @@ const createProduct = async (req, res, next) => {
 const updateProduct = async (req, res, next) => {
   try {
     const id = req.params.id;
-    const { price } = req.body;
+    const { name, price, category, inStock } = req.body;
 
-    if (typeof price !== "number" || price <= 0) {
-      return res.status(400).json({
-        message: "Please enter a valid price"
-      });
+    const updateData = {};
+
+    if (name !== undefined) {
+      if (typeof name !== "string" || !name.trim()) {
+        return res.status(400).json({
+          message: "Please provide a valid name"
+        });
+      }
+
+      updateData.name = name.trim();
     }
 
-    const updateData = { price };
+    if (price !== undefined) {
+      if (typeof price !== "number" || !Number.isFinite(price) || price <= 0) {
+        return res.status(400).json({
+          message: "Please enter a valid price"
+        });
+      }
+
+      updateData.price = price;
+    }
+
+    if (category !== undefined) {
+      if (typeof category !== "string" || !category.trim()) {
+        return res.status(400).json({
+          message: "Please provide a valid category"
+        });
+      }
+
+      updateData.category = category.trim();
+    }
+
+    if (inStock !== undefined) {
+      if (typeof inStock !== "boolean") {
+        return res.status(400).json({
+          message: "inStock must be true or false"
+        });
+      }
+
+      updateData.inStock = inStock;
+    }
+
+    if (Object.keys(updateData).length === 0) {
+      return res.status(400).json({
+        message: "Please provide at least one field to update"
+      });
+    }
 
     const filter = req.user.role === "admin"
       ? { _id: id }
