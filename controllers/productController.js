@@ -12,8 +12,10 @@ const getAllProducts = async (req, res, next) => {
     if(category){
       filter.category = category;
     }
-
-
+    if (req.query.inStock !== undefined) {
+      filter.inStock = req.query.inStock === "true";
+    }
+    
     if (minPrice || maxPrice) {
       const min = Number(minPrice);
       const max = Number(maxPrice);
